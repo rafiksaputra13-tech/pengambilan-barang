@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form Pengambilan Barang Persediaan</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="header">
+        <small>Bapas Kelas II Gorontalo</small>
+        <h2>Form Pengambilan Barang Persediaan</h2>
+      </div>
+
+      <form id="formBMN">
+        <label>Nama pegawai</label>
+        <input
+          type="text"
+          name="nama"
+          placeholder="Ketik nama lengkap"
+          required
+        />
+
+        <label>Barang yang diambil</label>
+        <div id="barangContainer">
+          <div class="barang-item">
+            <select name="barang[]">
+              <option value="">Pilih barang</option>
+              <option>Kertas HVS A4 (rim)</option>
+              <option>Kertas HVS F4 (rim)</option>
+              <option>Tinta Printer Hitam (btl)</option>
+              <option>Tinta Printer Warna (btl)</option>
+              <option>Pulpen Hitam</option>
+              <option>Pensil 2B</option>
+              <option>Map Plastik</option>
+              <option>Stapler</option>
+            </select>
+
+            <button type="button" onclick="kurang(this)">-</button>
+            <span>1</span>
+            <button type="button" onclick="tambah(this)">+</button>
+            <button type="button" onclick="hapus(this)">X</button>
+          </div>
+        </div>
+
+        <button type="button" onclick="tambahBarang()">
+          + Tambah barang lain
+        </button>
+
+        <label>Keperluan / keterangan</label>
+        <textarea name="keterangan" placeholder="Tuliskan keperluan"></textarea>
+
+        <label>Foto barang (real-time)</label>
+        <input type="file" accept="image/*" capture="camera" name="foto" />
+
+        <label>Tanda tangan digital</label>
+        <canvas id="signaturePad"></canvas>
+        <button type="button" onclick="clearSign()">Hapus</button>
+
+        <p>Tanggal & waktu otomatis terisi saat submit</p>
+
+        <button type="submit">Submit pengambilan</button>
+      </form>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
